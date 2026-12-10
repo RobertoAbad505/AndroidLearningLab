@@ -23,12 +23,20 @@ data class LearningTopic(
 )
 private val topics = listOf(
     LearningTopic(
-        "PokemonAPI",
-        "Pokemon api fetch from API"
-    ),
-    LearningTopic(
         "CATAS",
         "CaT as A Service api fetch"
+    ),
+    LearningTopic(
+        "Rick & Morty API",
+        "Rick & Morty testing API. \nCharacters, Episodes, Info and more..."
+    ),
+    LearningTopic(
+        "Weather App",
+        "Weather App based on GPS location from real time data."
+    ),
+    LearningTopic(
+        "PokemonAPI",
+        "Pokemon api fetch from API"
     )
 )
 
