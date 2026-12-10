@@ -1,0 +1,8 @@
+package com.roberto.androidlearninglab.model
+
+data class Pokemon (
+    val id: Int,
+    val name: String,
+    val height: Int,
+    val weight: Int
+)
