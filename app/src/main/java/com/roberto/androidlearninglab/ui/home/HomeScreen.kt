@@ -18,16 +18,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.unit.dp
+import com.roberto.androidlearninglab.navigation.AppRoutes
 
 
 data class LearningTopic(
     val title: String,
-    val description: String
+    val description: String,
+    val route: String? = null
 )
 private val topics = listOf(
     LearningTopic(
         "CATAS",
-        "CaT as A Service api fetch"
+        "CaT as A Service api fetch",
+        route = AppRoutes.CATAS
     ),
     LearningTopic(
         "Rick & Morty API",
@@ -43,7 +46,8 @@ private val topics = listOf(
     ),
     LearningTopic(
         "MyIP API",
-        "Fetch your public IP address to know which IP uses your device for HTTP requests."
+        "Fetch your public IP address to know which IP uses your device for HTTP requests.",
+        route = AppRoutes.MY_PUBLIC_IP
     ),
     LearningTopic(
         "API 2",
@@ -52,6 +56,11 @@ private val topics = listOf(
     LearningTopic(
         "API 3",
         "API 3"
+    ),
+    LearningTopic(
+        "About",
+        "About this app's developer",
+        route = AppRoutes.ABOUT
     )
 )
 

@@ -16,26 +16,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.roberto.androidlearninglab.model.Pokemon
+import com.roberto.androidlearninglab.navigation.AppNavigation
 import com.roberto.androidlearninglab.ui.home.HomeScreen
 import com.roberto.androidlearninglab.ui.theme.AndroidLearningLabTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
         setContent {
             AndroidLearningLabTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                    HomeScreen(
-                        modifier = Modifier.padding(innerPadding),
-                        onTopicClick = { topic ->
-                            Toast.makeText(
-                                this@MainActivity,
-                                "${topic.title} selected",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    AppNavigation(
+                        modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
