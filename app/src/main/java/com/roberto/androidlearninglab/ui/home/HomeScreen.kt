@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.unit.dp
 
 
@@ -37,6 +40,18 @@ private val topics = listOf(
     LearningTopic(
         "PokemonAPI",
         "Pokemon api fetch from API"
+    ),
+    LearningTopic(
+        "MyIP API",
+        "Fetch your public IP address to know which IP uses your device for HTTP requests."
+    ),
+    LearningTopic(
+        "API 2",
+        "API 2"
+    ),
+    LearningTopic(
+        "API 3",
+        "API 3"
     )
 )
 
@@ -45,10 +60,27 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onTopicClick: (LearningTopic) -> Unit
 ) {
+    //small static implementation of scrolling - Settings, static menus
+//    Column(
+//        modifier = Modifier
+//            .fillMaxSize()
+//            .verticalScroll(rememberScrollState())
+//    )
+
+    //lazy implementation - dynamic data implementation
+//    LazyColumn(
+//        modifier = modifier.fillMaxSize(),
+//        contentPadding = PaddingValues(16.dp),
+//        verticalArrangement = Arrangement.spacedBy(12.dp)
+//    )
+
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(state = rememberScrollState())
             .padding(16.dp)
+            .padding(vertical = 50.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = "Android Learning Lab",
@@ -59,28 +91,23 @@ fun HomeScreen(
             style = MaterialTheme.typography.bodyMedium
         )
 
-        LazyColumn(
-            contentPadding = PaddingValues(vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(topics) { topic ->
-                Card(modifier = Modifier.fillMaxWidth()) {
+        topics.forEach { topic ->
+            Card(modifier = Modifier.fillMaxWidth()) {
 
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(text= topic.title, style = MaterialTheme.typography.titleMedium)
-                        Text(text = topic.description, style = MaterialTheme.typography.bodyMedium)
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(text= topic.title, style = MaterialTheme.typography.titleMedium)
+                    Text(text = topic.description, style = MaterialTheme.typography.bodyMedium)
 
-                        Button(
-                            onClick = {
-                                onTopicClick(topic)
-                            }
-                        ) {
-                            Text("Open Module")
+                    Button(
+                        onClick = {
+                            onTopicClick(topic)
                         }
+                    ) {
+                        Text("Open Module")
                     }
                 }
-
             }
         }
+
     }
 }
