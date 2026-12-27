@@ -4,23 +4,44 @@ import android.util.Log
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import com.roberto.androidlearninglab.data.repository.CatsRepositoryImpl
 import com.roberto.androidlearninglab.model.Cat
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 
 @Composable
 fun CatasScreen() {
+    val repository = CatsRepositoryImpl()
+    val scope = rememberCoroutineScope()
+
     Text(text = "Catas! Hello world!")
     Button( onClick = {
-        val cat = Cat(
-            id = "gjlDmSEsKJFyk0Zz",
-            tags = listOf("cute", "sleeping"),
-            mimeType = "image/jpeg",
-            createdAt = "2016-10-09T12:51:24.421Z"
-        )
-        Log.d("CatasScreen", "Cat ID: ${cat.id}")
-        Log.d("CatasScreen", "Cat Tags: ${cat.tags}")
-        Log.d("CatasScreen", "Created At: ${cat.createdAt}")
-        Log.d("CatasScreen", "Image URL: ${cat.imageUrl}")
+
+        scope.launch {
+            val cats = repository.fetchCats(skip = 0, limit = 4)
+
+            cats.forEach { cat ->
+                Log.d("CatasScreen", "ID: ${cat.id}")
+                Log.d("CatasScreen", "Tags: ${cat.tags}")
+                Log.d("CatasScreen", "Image URL: ${cat.imageUrl}")
+            }
+
+            val flowCats = repository.fetchCatsFlow(
+                skip = 0,
+                limit = 4
+            ).collect { list ->
+                list.forEach { cat ->
+                    Log.d("CatasScreen", "ID: ${cat.id}")
+                    Log.d("CatasScreen", "Tags: ${cat.tags}")
+                    Log.d("CatasScreen", "Image URL: ${cat.imageUrl}")
+                }
+            }
+        }
     }) {
         Text("Print cat")
     }
 }
+
+
